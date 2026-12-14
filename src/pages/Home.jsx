@@ -4,6 +4,7 @@ import { ShoppingBag, Truck, ShieldCheck, Clock, ChevronRight, Leaf, Star, Heart
 import { motion } from 'framer-motion';
 import { ProductCard, CategoryCard, CategorySquareCard } from '../components/Cards';
 import { fetchCategories, fetchProducts } from '../services/api';
+import  christmasBanner  from  '../assets/christmas-banner.jpg';
 
 const Home = () => {
   const [categories, setCategories] = React.useState([]);
@@ -73,7 +74,8 @@ const Home = () => {
             >
               <div className="aspect-square rounded-[60px] overflow-hidden shadow-xl">
                 <img
-                  src="https://images.unsplash.com/photo-1542838132-92c53300491e"
+                  src={christmasBanner}
+                  alt="Merry Christmas and Happy New Year from Nirven Hub"
                   className="w-full h-full object-cover"
                 />
               </div>
