@@ -5,12 +5,24 @@ import { motion } from 'framer-motion';
 import { ProductCard, CategoryCard, CategorySquareCard } from '../components/Cards';
 import { fetchCategories, fetchProducts } from '../services/api';
 import  christmasBanner  from  '../assets/christmas-banner.jpg';
+import posterFreeDelivery from '../assets/poster-free-delivery.jpg';
+import posterRiceMillets from '../assets/poster-rice-millets.jpg';
+import posterFreshVegetables from '../assets/poster-fresh-vegetables.jpg';
 
 const Home = () => {
   const [categories, setCategories] = React.useState([]);
   const [offerProducts, setOfferProducts] = React.useState([]);
   const [orderedProducts, setOrderedProducts] = React.useState([]);
-
+  const [slide, setSlide] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  React.useEffect(() => { if (paused) return; const t = setInterval(() => setSlide(s => (s + 1) % 4), 4000); return () => clearInterval(t); }, [paused]);
+  const posters = [
+    { src: christmasBanner, alt: 'Merry Christmas and Happy New Year from Nirven Hub' },
+    { src: posterFreeDelivery, alt: 'Free delivery on orders above £50 at Nirven Hub' },
+    { src: posterRiceMillets, alt: 'Fresh rice, millets and Indian groceries at Nirven Hub' },
+    { src: posterFreshVegetables, alt: 'Farm fresh vegetables and daily essentials at Nirven Hub' },
+];
+  
   React.useEffect(() => {
     const loadData = async () => {
       const cats = await fetchCategories();
@@ -73,11 +85,21 @@ const Home = () => {
               className="relative"
             >
               <div className="aspect-square rounded-[60px] overflow-hidden shadow-xl">
-                <img
-                  src={christmasBanner}
-                  alt="Merry Christmas and Happy New Year from Nirven Hub"
-                  className="w-full h-full object-cover"
-                />
+                <div className="relative w-full h-full" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
+                  {posters.map((p, i) => (
+                <img key={p.alt} src={p.src} alt={p.alt} style={{ opacity: i === slide ? 1 : 0 }} className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700" />
+              ))}
+                  <button type="button" aria-label="Previous poster" onClick={() => setSlide((slide + 3) % 4)} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 rounded-full p-2 shadow">
+                    <ChevronRight size={24} className="rotate-180" />
+                  </button>
+                  <button type="button" aria-label="Next poster" onClick={() => setSlide((slide + 1) % 4)} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 rounded-full p-2 shadow">
+                    <ChevronRight size={24} />
+                  </button>
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+                    {posters.map((p, i) => (
+                <button key={p.alt} type="button" aria-label={'Poster ' + (i + 1)} onClick={() => setSlide(i)} style={{ background: i === slide ? '#fff' : 'rgba(255,255,255,0.5)' }} className="w-3 h-3 rounded-full shadow" />
+              ))}
+                  </div>
               </div>
             </motion.div>
 
